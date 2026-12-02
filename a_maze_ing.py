@@ -2,14 +2,18 @@
 
 """Read the maze configuration and draw its outer border."""
 import sys
-from mazegen.style import StyleColor
 from typing import Any
-from mazegen.maze_validate import (
+
+from app.maze_animation import MazeAnimation
+from app.maze_export import MazeSave
+from app.maze_render import AnimateStep, MazeRender
+from app.maze_validate import (
     MazeConfigError,
     ParseConfigLines,
     ValidateArgs,
     ValidateConfig,
 )
+from app.style import StyleColor
 from mazegen import MazeGenerator
 
 
@@ -34,16 +38,6 @@ if __name__ == "__main__":
         config_path = ValidateArgs(sys.argv)
         config = ReadConfig(config_path)
         seed = config.get("SEED")
-        #print(config["PERFECT"])
-        #print(type(config["PERFECT"]))
-
-        #print(type(config["WIDTH"]))
-        #print(type(config["HEIGHT"]))
-        #print(type(config["ENTRY"]))
-        #print(type(config["PERFECT"]))
-
-        #Drawlabyrinth(config)
-        #ShowPosition(config)
 
         # Crear la matriz con todas las paredes cerradas.
         maze = MazeGenerator(
@@ -51,23 +45,20 @@ if __name__ == "__main__":
             config["HEIGHT"],
             config["ENTRY"],
             config["EXIT"],
-            config["OP_FILE"],
             config["PERFECT"],
-            seed
+            seed,
         )
         maze.maze_create()
-        #print("SEED:", seed)
-        #print("TIPO:", type(seed))
 
-        # Genera los caminos y devuelve las posiciones del 42, que guardas en pos. y semilla
+        # Genera los caminos y devuelve las posiciones del 42.
         pos42 = maze.maze_paths()
 
         # Buscar el camino más corto entre entrada y salida.
         solve = maze.maze_solve()
         # Guardar el laberinto y su solución en un archivo
-        maze.maze_save()
+        MazeSave(maze, config["OUTPUT_FILE"])
         # Mostrar el laberinto y la solución en la terminal.
-        maze.maze_render(pos42, solve, True) # recibe el laberinto y las posiciones del 42 para poder dibujarlo ademas de la solución.
+        MazeRender(maze, pos42, solve, False)
     except (MazeConfigError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)
         sys.exit(1)
@@ -75,7 +66,7 @@ if __name__ == "__main__":
         print(f"Error inesperado: {error}", file=sys.stderr)
         sys.exit(1)
 
-    show_solution = True
+    show_solution = False
     color_index = 1
 
     while True:
@@ -83,7 +74,7 @@ if __name__ == "__main__":
             print("1. Re-generate a new maze")
             print("2. Show / Hide the shortest path")
             print("3. Rotate the wall colours")
-            print("4. Animation maze")
+            print("4. Generation animation")
             print("5. Animation solve")
             print("6. Quit")
             choice = input("choice? (1-6): ")
@@ -92,11 +83,11 @@ if __name__ == "__main__":
                 maze.maze_create()
                 pos42 = maze.maze_paths()
                 solve = maze.maze_solve()
-                maze.maze_save()
-                maze.maze_render(pos42, solve, show_solution)
+                MazeSave(maze, config["OUTPUT_FILE"])
+                MazeRender(maze, pos42, solve, show_solution)
             elif choice == "2":
                 show_solution = not show_solution
-                maze.maze_render(pos42, solve, show_solution)
+                MazeRender(maze, pos42, solve, show_solution)
             elif choice == "3":
                 if color_index == 0:
                     StyleColor.wall = StyleColor.nautilus
@@ -113,16 +104,16 @@ if __name__ == "__main__":
                     StyleColor.background = StyleColor.nostromo_back_half
                     StyleColor.number_42 = StyleColor.nostromo_dark
                     color_index = 0
-                maze.maze_render(pos42, solve, show_solution)
+                MazeRender(maze, pos42, solve, show_solution)
             elif choice == "4":
                 maze.maze_clean()
                 maze.maze_create()
-                pos42 = maze.maze_paths(True)
+                pos42 = maze.maze_paths(lambda: AnimateStep(maze))
                 solve = maze.maze_solve()
-                maze.maze_save()
-                maze.maze_render(pos42, solve, show_solution)
+                MazeSave(maze, config["OUTPUT_FILE"])
+                MazeRender(maze, pos42, solve, show_solution)
             elif choice == "5":
-                maze.maze_animation(pos42)
+                MazeAnimation(maze, pos42)
                 show_solution = True
             elif choice == "6":
                 break
