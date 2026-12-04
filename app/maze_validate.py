@@ -1,21 +1,14 @@
 #!/usr/bin/env python3
 
-"""Validar los argumentos de línea de comandos y el archivo de config."""
-
 from typing import Any
-
 from mazegen.pattern42 import pattern42
 
-# Claves que el archivo de configuración debe incluir obligatoriamente.
 REQUIRED_KEYS = ("WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT")
-
-# Anchura máxima soportada (tableros más grandes no se pintan bien
-# en una terminal normal).
 MAX_WIDTH = 50
 
 
 class MazeConfigError(Exception):
-    """Error de configuración o de argumentos: se muestra sin traceback."""
+    """Configuration or argument error: displayed without a traceback."""
 
 
 def ValidateArgs(argv: list[str]) -> str:
@@ -24,8 +17,8 @@ def ValidateArgs(argv: list[str]) -> str:
 
     if len(argv) != 2:
         raise MazeConfigError(
-            f"uso: python3 {program} <config.txt> "
-            f"(recibidos {len(argv) - 1} argumento(s), se esperaba 1)"
+            f"Usage: python3 {program} <config.txt> "
+            f"(received {len(argv) - 1} argument(s), expected 1)"
         )
     return argv[1]
 
@@ -44,18 +37,17 @@ def ParseConfigLines(lines: list[str]) -> dict[str, str]:
         if line == "":
             continue
 
-        # Cada línea debe tener exactamente un signo '='.
         if line.count("=") != 1:
             raise MazeConfigError(
-                f"línea {number} del config mal formada: {line!r} "
-                "(se espera KEY=VALUE)"
+                f"line {number} of the config is malformed: {line!r} "
+                "(expected KEY=VALUE)"
             )
 
         key, value = (part.strip() for part in line.split("=", 1))
         if key == "" or value == "":
             raise MazeConfigError(
-                f"línea {number} del config mal formada: "
-                "clave o valor vacío"
+                f"line {number} of the config is malformed: "
+                "key or value is empty"
             )
         raw[key.upper()] = value
 
@@ -67,7 +59,7 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
     missing = [key for key in REQUIRED_KEYS if key not in raw]
     if missing:
         raise MazeConfigError(
-            f"faltan claves obligatorias en el config: {', '.join(missing)}"
+            f"missing required keys in the config: {', '.join(missing)}"
         )
 
     config: dict[str, Any] = {}
@@ -77,50 +69,48 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
 
     if raw["PERFECT"] not in ("True", "False"):
         raise MazeConfigError(
-            f"PERFECT debe ser 'True' o 'False' "
-            f"(recibido {raw['PERFECT']!r})"
+            f"PERFECT should be 'True' or 'False' "
+            f"(received {raw['PERFECT']!r})"
         )
     config["PERFECT"] = raw["PERFECT"] == "True"
 
     width, height = config["WIDTH"], config["HEIGHT"]
     if width * height < 2:
         raise MazeConfigError(
-            "el laberinto es demasiado pequeño para tener "
-            "ENTRY y EXIT distintos"
+            "the maze is too small to have distinct "
+            "ENTRY and EXIT"
         )
 
     if width > MAX_WIDTH:
         raise MazeConfigError(
-            f"ancho del laberinto supera el máximo de {MAX_WIDTH} "
-            f"(recibido {width})"
+            f"the width of the maze exceeds the maximum of {MAX_WIDTH} "
+            f"(received {width})"
         )
 
     config["ENTRY"] = _ValidateCoordinate(raw["ENTRY"], "ENTRY", width, height)
     config["EXIT"] = _ValidateCoordinate(raw["EXIT"], "EXIT", width, height)
 
     if config["ENTRY"] == config["EXIT"]:
-        raise MazeConfigError("ENTRY y EXIT no pueden ser la misma celda")
+        raise MazeConfigError("ENTRY & EXIT cannot be the same cell")
 
     positions_42 = pattern42(config)
     entry = config["ENTRY"]
     exit = config["EXIT"]
     if (entry[1], entry[0]) in positions_42 or (exit[1], exit[0]) in positions_42:
         raise MazeConfigError(
-            "ENTRY o EXIT no pueden estar en la posiciones del 42"
+            "ENTRY or EXIT cannot be in the positions of the 42"
         )
 
     config["OUTPUT_FILE"] = raw["OUTPUT_FILE"]
 
-    # SEED es opcional; si está presente debe ser un entero.
     if "SEED" in raw:
         try:
             config["SEED"] = int(raw["SEED"])
         except ValueError:
             raise MazeConfigError(
-                f"SEED debe ser un número entero (recibido {raw['SEED']!r})"
+                f"SEED must be an integer (received {raw['SEED']!r})"
             )
 
-    # Conservar cualquier otra clave adicional no reconocida, tal cual.
     for key, value in raw.items():
         if key not in config:
             config[key] = value
@@ -134,11 +124,11 @@ def _ValidatePositiveInt(value: str, key: str) -> int:
         parsed = int(value)
     except ValueError:
         raise MazeConfigError(
-            f"{key} debe ser un número entero (recibido {value!r})"
+            f"{key} must be an integer (received {value!r})"
         )
 
     if parsed <= 0:
-        raise MazeConfigError(f"{key} debe ser positivo (recibido {parsed})")
+        raise MazeConfigError(f"{key} must be positive (received {parsed})")
     return parsed
 
 
@@ -149,19 +139,19 @@ def _ValidateCoordinate(
     parts = value.split(",")
     if len(parts) != 2:
         raise MazeConfigError(
-            f"{key} debe tener el formato x,y (recibido {value!r})"
+            f"{key} should have the format x,y (received {value!r})"
         )
 
     try:
         x_coordinate, y_coordinate = int(parts[0]), int(parts[1])
     except ValueError:
         raise MazeConfigError(
-            f"{key} debe contener enteros (recibido {value!r})"
+            f"{key} must contain integers (received {value!r})"
         )
 
     if not (0 <= x_coordinate < width) or not (0 <= y_coordinate < height):
         raise MazeConfigError(
-            f"{key}={x_coordinate},{y_coordinate} está fuera del "
-            f"laberinto ({width}x{height})"
+            f"{key}={x_coordinate},{y_coordinate} is outside the "
+            f"maze ({width}x{height})"
         )
     return (x_coordinate, y_coordinate)

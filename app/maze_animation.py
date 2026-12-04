@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 
 import time
-
 from app.maze_render import MazeRender
 from mazegen import MazeGenerator
 

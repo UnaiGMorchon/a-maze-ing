@@ -24,7 +24,7 @@ def ReadConfig(path: str) -> dict[str, Any]:
             lines = config_file.readlines()
     except OSError as error:
         raise MazeConfigError(
-            f"no se puede leer el archivo de configuración '{path}': {error}"
+            f"Error reading the configuration file '{path}': {error}"
         ) from error
 
     raw = ParseConfigLines(lines)
@@ -34,12 +34,10 @@ def ReadConfig(path: str) -> dict[str, Any]:
 if __name__ == "__main__":
     """Ejecutar el programa completo y devolver el código de salida."""
     try:
-        # Load the configuration and draw the labyrinth border.
         config_path = ValidateArgs(sys.argv)
         config = ReadConfig(config_path)
         seed = config.get("SEED")
 
-        # Crear la matriz con todas las paredes cerradas.
         maze = MazeGenerator(
             config["WIDTH"],
             config["HEIGHT"],
@@ -49,26 +47,19 @@ if __name__ == "__main__":
             seed,
         )
         maze.maze_create()
-
-        # Genera los caminos y devuelve las posiciones del 42.
         pos42 = maze.maze_paths()
-
-        # Buscar el camino más corto entre entrada y salida.
         solve = maze.maze_solve()
-        # Guardar el laberinto y su solución en un archivo
         MazeSave(maze, config["OUTPUT_FILE"])
-        # Mostrar el laberinto y la solución en la terminal.
         MazeRender(maze, pos42, solve, False)
     except (MazeConfigError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)
         sys.exit(1)
-    except Exception as error:  # red de seguridad: nunca cerrar sin avisar
+    except Exception as error:
         print(f"Error inesperado: {error}", file=sys.stderr)
         sys.exit(1)
 
     show_solution = False
     color_index = 1
-
     while True:
         try:
             print("1. Re-generate a new maze")
@@ -121,5 +112,5 @@ if __name__ == "__main__":
             print("\nKeyboard interrupt", file=sys.stderr)
             sys.exit(1)
         except Exception as error:
-            print(f"Error inesperado: {error}", file=sys.stderr)
+            print(f"Unexpected error: {error}", file=sys.stderr)
             sys.exit(1)
