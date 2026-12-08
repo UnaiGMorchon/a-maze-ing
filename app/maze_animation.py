@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 
+"""Provide terminal animation for the maze solution."""
 import time
 from app.maze_render import MazeRender
 from mazegen import MazeGenerator
 
 
 def MazeAnimation(maze: MazeGenerator, pos42: list[tuple[int, int]]) -> None:
-    """Anima progresivamente la solución del laberinto en la terminal."""
+    """Progressively animate the maze solution in the terminal.
+
+    Args:
+        maze: MazeGenerator instance containing the maze and its solution.
+        pos42: Coordinates of the cells forming the 42 pattern.
+    """
     solution = maze.solution or ""
     for i in range(len(solution)):
-        print("\033[H\033[J", end="")  # limppiar la terminal
+        print("\033[H\033[J", end="")
         MazeRender(maze, pos42, solution[:i + 1], True)
         time.sleep(0.05)

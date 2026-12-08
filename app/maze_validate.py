@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+"""Handle maze configuration parsing and validation."""
+
 from typing import Any
 from mazegen.pattern42 import pattern42
 
@@ -8,11 +10,21 @@ MAX_WIDTH = 50
 
 
 class MazeConfigError(Exception):
-    """Configuration or argument error: displayed without a traceback."""
+    """Represent invalid maze configuration or command-line arguments."""
 
 
 def ValidateArgs(argv: list[str]) -> str:
-    """Comprobar que se ha recibido exactamente un argumento (el config)."""
+    """Validate that exactly one command-line argument is provided.
+
+    Args:
+        argv: List of command-line arguments.
+
+    Returns:
+        Path to the configuration file.
+
+    Raises:
+        MazeConfigError: If the number of arguments is incorrect.
+    """
     program = argv[0] if argv else "a_maze_ing.py"
 
     if len(argv) != 2:
@@ -24,10 +36,18 @@ def ValidateArgs(argv: list[str]) -> str:
 
 
 def ParseConfigLines(lines: list[str]) -> dict[str, str]:
-    """Convertir las líneas del archivo en un diccionario KEY -> VALUE.
+    """Convert configuration lines into a dictionary of key-value pairs.
+        Ignore empty lines and comments starting with '#'.
 
-    Acepta comentarios al final de línea (todo lo que vaya tras un '#'
-    se ignora).
+    Args:
+        lines: List of lines from the configuration file.
+
+    Returns:
+        Dictionary containing uppercase keys and string values.
+
+    Raises:
+        MazeConfigError: If a line has an invalid format or
+            contains an empty key or value.
     """
     raw: dict[str, str] = {}
 
@@ -55,7 +75,18 @@ def ParseConfigLines(lines: list[str]) -> dict[str, str]:
 
 
 def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
-    """Validar los valores y convertirlos a los tipos usados por el resto."""
+    """Validate configuration values and convert them to the required types.
+    
+    Args:
+        raw: Dictionary containing unvalidated configuration values.
+
+    Returns:
+        Dictionary containing validated and converted configuration values.
+
+    Raises:
+        MazeConfigError: If required keys are missing or
+        configuration values are invalid.
+    """
     missing = [key for key in REQUIRED_KEYS if key not in raw]
     if missing:
         raise MazeConfigError(
@@ -119,7 +150,19 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
 
 
 def _ValidatePositiveInt(value: str, key: str) -> int:
-    """Convertir value a int y comprobar que sea estrictamente positivo."""
+    """Convert a string to an integer and ensure it is positive.
+    
+    Args:
+        value: String to convert to an integer.
+        key: Configuration key used in error messages.
+
+    Returns:
+        A positive integer.
+
+    Raises:
+        MazeConfigError: If the value is not an integer
+            or is not strictly positive.
+    """
     try:
         parsed = int(value)
     except ValueError:
@@ -135,7 +178,22 @@ def _ValidatePositiveInt(value: str, key: str) -> int:
 def _ValidateCoordinate(
     value: str, key: str, width: int, height: int
 ) -> tuple[int, int]:
-    """Convertir 'x,y' a tupla de enteros y comprobar que esté en el mapa."""
+    """Convert a coordinate string into a tuple and validate its bounds.
+
+    Args:
+        value: String containing coordinates in x,y format.
+        key: Configuration key used in error messages.
+        width: Width of the maze.
+        height: Height of the maze.
+
+    Returns:
+        Tuple containing the validated x and y coordinates.
+
+    Raises:
+        MazeConfigError: If the coordinate format is invalid,
+            the values are not integers or the coordinates
+            are outside the maze bounds.
+    """
     parts = value.split(",")
     if len(parts) != 2:
         raise MazeConfigError(

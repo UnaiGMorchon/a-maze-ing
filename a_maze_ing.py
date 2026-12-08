@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-"""Read the maze configuration and draw its outer border."""
+"""Generate, solve and display mazes through an interactive menu."""
 import sys
 from typing import Any
 
@@ -18,7 +18,18 @@ from mazegen import MazeGenerator
 
 
 def ReadConfig(path: str) -> dict[str, Any]:
-    """Leer el archivo de configuración y devolver sus valores ya validados."""
+    """Read and validate the configuration file.
+
+    Args:
+        path: Path to the configuration file.
+
+    Returns:
+        Dictionary containing the validated configuration values.
+
+    Raises:
+        MazeConfigError: If the file cannot be read or the
+            configuration is invalid.
+    """
     try:
         with open(path, encoding="utf-8") as config_file:
             lines = config_file.readlines()
@@ -32,7 +43,6 @@ def ReadConfig(path: str) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    """Ejecutar el programa completo y devolver el código de salida."""
     try:
         config_path = ValidateArgs(sys.argv)
         config = ReadConfig(config_path)

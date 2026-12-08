@@ -1,9 +1,20 @@
 #!/usr/bin/env python3
 
+"""Define and position the 42 pattern within the maze."""
 from typing import Any
 
 
 def pattern42(config: dict[str, Any]) -> list[tuple[int, int]]:
+    """Calculate the coordinates of the centered 42 pattern.
+
+    Args:
+        config: Configuration dictionary containing the maze
+            width and height.
+
+    Returns:
+        List of (row, column) coordinates forming the 42 pattern.
+        An empty list if the maze is too small to contain the pattern.
+    """
     width = config["WIDTH"]
     height = config["HEIGHT"]
 

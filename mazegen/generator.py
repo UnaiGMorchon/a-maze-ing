@@ -1,18 +1,31 @@
 #!/usr/bin/env python3
 
+"""Provide a reusable maze generator and solver."""
 import random
 from typing import Callable, Optional
 from .pattern42 import pattern42
 
 
 class MazeGenerator:
-    """Genera y resuelve un laberinto sobre una matriz de celdas.
+    """Generate and solve mazes using a grid of cells.
 
-    Cada celda se representa con un entero de 4 bits: bit 0 = pared
-    norte, bit 1 = este, bit 2 = sur, bit 3 = oeste. Un bit a 1 indica
-    que esa pared está cerrada.
+    Each cell is represented by a four-bit integer:
+    bit 0 = north wall, bit 1 = east wall,
+    bit 2 = south wall, bit 3 = west wall.
+    A bit set to 1 indicates a closed wall.
+
+    Attributes:
+        width: Width of the maze.
+        height: Height of the maze.
+        entry: Entry coordinates in (x, y) format.
+        exit: Exit coordinates in (x, y) format.
+        is_perfect: Whether to generate a perfect maze.
+        seed: Optional seed for reproducible generation.
+        algorithm: Optional algorithm name, currently unused.
+        grid: Matrix containing the maze cells and their walls.
+        pos42: Coordinates of the cells forming the 42 pattern.
+        solution: Shortest solution path, or None if not solved.
     """
-
     def __init__(
         self,
         width: int,
@@ -23,6 +36,20 @@ class MazeGenerator:
         seed: Optional[int] = None,
         algorithm: Optional[str] = None,
     ) -> None:
+    """Initialize the maze generator with the given configuration.
+
+        Args:
+            width: Width of the maze.
+            height: Height of the maze.
+            entry: Entry coordinates in (x, y) format.
+            exit: Exit coordinates in (x, y) format.
+            is_perfect: Whether to generate a perfect maze.
+                Defaults to True.
+            seed: Seed for reproducible generation.
+                Defaults to None.
+            algorithm: Optional algorithm name, currently unused.
+                Defaults to None.
+        """
         self.width = width
         self.height = height
         self.entry = entry
@@ -35,7 +62,7 @@ class MazeGenerator:
         self.solution: Optional[str] = None
 
     def maze_create(self) -> None:
-        """Crea una matriz con todas las paredes cerradas."""
+        """Initialize the maze grid with all walls closed."""
         maze: list[list[int]] = []
         for _ in range(self.height):
             row: list[int] = []
@@ -47,7 +74,18 @@ class MazeGenerator:
     def maze_paths(
         self, on_step: Optional[Callable[[], None]] = None
     ) -> list[tuple[int, int]]:
-        """Generador: utiliza DFS para crear los caminos, eliminando paredes."""
+        """Generate maze paths using randomized depth-first search (DFS).
+
+        Remove walls between cells while preserving the 42 pattern.
+        Create additional passages if the maze is not perfect.
+
+        Args:
+            on_step: Optional callback executed after each wall
+                removal step. Defaults to None.
+
+        Returns:
+            List of (row, column) coordinates forming the 42 pattern.
+        """
         stack: list[tuple[int, int]] = []
 
         rng = random.Random(self.seed)
@@ -126,7 +164,15 @@ class MazeGenerator:
         pos_42: list[tuple[int, int]],
         on_step: Optional[Callable[[], None]] = None,
     ) -> None:
-        """Rompe paredes para eliminar callejones sin salida."""
+        """Create additional passages by opening walls at dead ends.
+
+        Preserve the 42 pattern and the outer maze boundaries.
+
+        Args:
+            pos_42: Coordinates of the cells forming the 42 pattern.
+            on_step: Optional callback executed after each wall
+                removal step. Defaults to None.
+        """
         rng = random.Random(self.seed)
         width = self.width
         height = self.height
@@ -170,7 +216,17 @@ class MazeGenerator:
                     on_step()
 
     def maze_solve(self) -> str:
-        """Busca el camino más corto con el algoritmo BFS (FIFO)."""
+        """Find the shortest maze solution using breadth-first search. BFS (FIFO).
+
+        Store the solution path in the solution attribute.
+
+        Returns:
+            String containing the shortest path directions
+            (N, S, E, W) from entry to exit.
+
+        Raises:
+            ValueError: If no path is found from entry to exit.
+        """
         start = (self.entry[1], self.entry[0])
         end = (self.exit[1], self.exit[0])
 
@@ -214,7 +270,8 @@ class MazeGenerator:
         raise ValueError("No path found from entry to exit.")
 
     def maze_clean(self) -> None:
-        """Vaciar la estructura generada para poder regenerarla."""
+        """Clear the maze grid, 42 pattern and stored solution."""
+
         self.grid = []
         self.pos42 = []
         self.solution = None

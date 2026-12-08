@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+"""Provide maze rendering and generation animation in the terminal."""
 import time
 from app.style import StyleColor
 from mazegen import MazeGenerator
@@ -11,7 +12,14 @@ def MazeRender(
     solve: str,
     show_solution: bool = True,
 ) -> None:
-    """Dibuja el laberinto y su solución en la terminal."""
+    """Render the maze and optionally its solution in the terminal.
+
+    Args:
+        maze: MazeGenerator instance containing the maze structure.
+        pos42: Coordinates of the cells forming the 42 pattern.
+        solve: String containing the solution directions (N, S, E, W).
+        show_solution: Whether to display the solution. Defaults to True.
+    """
     width = maze.width
     height = maze.height
     entry = maze.entry
@@ -99,7 +107,11 @@ def MazeRender(
 
 
 def AnimateStep(maze: MazeGenerator) -> None:
-    """Pintar un fotograma de la animación de generación del laberinto."""
+    """Render a single frame of the maze generation animation.
+
+    Args:
+        maze: MazeGenerator instance containing the current maze state.
+    """
     print("\033[H\033[J", end="")
     MazeRender(maze, maze.pos42, "", False)
     time.sleep(0.05)

@@ -1,17 +1,27 @@
 #!/usr/bin/env python3
 
+"""Save the maze and its solution to a file."""
 from app.maze_validate import MazeConfigError
 from mazegen import MazeGenerator
 
 
 def MazeSave(maze: MazeGenerator, output_file: str) -> None:
-    """Guarda el laberinto y su solución en un archivo.
+    """Save the maze and its solution to a file.
 
-    El formato (un dígito hexadecimal por celda, línea en blanco,
-    entrada, salida y camino) es específico de este proyecto: la clase
-    ``MazeGenerator`` solo expone la estructura (``grid``) y la
-    solución (``solution``); el formato del archivo de salida vive
-    aquí, no en el paquete reutilizable.
+    The output contains one hexadecimal digit per cell,
+    followed by a blank line, the entry, the exit and
+    the solution path.
+
+    This output format is specific to the application
+    and is kept separate from the reusable maze generator.
+
+    Args:
+        maze: MazeGenerator instance containing the maze
+            and its solution. 
+        output_file: Path to the output file.
+
+    Raises:
+        MazeConfigError: If the output file cannot be written.
     """
     try:
         with open(output_file, "w", encoding="utf-8") as file:
