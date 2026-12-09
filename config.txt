@@ -1,9 +1,9 @@
 # Configuration file must contain one ‘KEY=VALUE‘ pair per line # 50 x 40
 
-WIDTH=25
-HEIGHT=20
+WIDTH=9
+HEIGHT=6
 ENTRY=0,0
-EXIT=24,19
+EXIT=8,5
 OUTPUT_FILE=maze.txt
 PERFECT=True
 # SEED=42
