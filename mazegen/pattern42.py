@@ -30,9 +30,7 @@ def pattern42(config: dict[str, Any]) -> list[tuple[int, int]]:
     start_row = (height - len(maze_number_42)) // 2
     start_column = (width - len(maze_number_42[0])) // 2
 
-    if height < len(maze_number_42) + 1 or width < 9:
-        print("42 doesn't fit, generating the maze without the pattern.")
-    else:
+    if height >= len(maze_number_42) + 1 and width >= 9:
         for row1 in range(len(maze_number_42)):
             for column1 in range(len(maze_number_42[0])):
                 if maze_number_42[row1][column1] == 1:
