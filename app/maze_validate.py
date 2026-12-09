@@ -76,7 +76,7 @@ def ParseConfigLines(lines: list[str]) -> dict[str, str]:
 
 def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
     """Validate configuration values and convert them to the required types.
-    
+
     Args:
         raw: Dictionary containing unvalidated configuration values.
 
@@ -127,7 +127,10 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
     positions_42 = pattern42(config)
     entry = config["ENTRY"]
     exit = config["EXIT"]
-    if (entry[1], entry[0]) in positions_42 or (exit[1], exit[0]) in positions_42:
+    if (
+        (entry[1], entry[0]) in positions_42
+        or (exit[1], exit[0]) in positions_42
+    ):
         raise MazeConfigError(
             "ENTRY or EXIT cannot be in the positions of the 42"
         )
@@ -151,7 +154,7 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
 
 def _ValidatePositiveInt(value: str, key: str) -> int:
     """Convert a string to an integer and ensure it is positive.
-    
+
     Args:
         value: String to convert to an integer.
         key: Configuration key used in error messages.

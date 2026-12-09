@@ -55,54 +55,79 @@ def MazeRender(
 
         for column in range(width):
             if (row, column) in pos42:
-                print(f"{StyleColor.number_42}{"██"}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.number_42}{"██"}{StyleColor.reset}", end="")
             else:
-                print(f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
 
             if (row, column) in pos42:
-                print(f"{StyleColor.number_42}{"██" * 1}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.number_42}{"██" * 1}{StyleColor.reset}",
+                    end="")
             elif grid[row][column] & 1:
-                print(f"{StyleColor.wall}{"██" * 1}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.wall}{"██" * 1}{StyleColor.reset}", end="")
             elif (row, column) in draw_north:
-                print(f"{StyleColor.solve}{"██"}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.solve}{"██"}{StyleColor.reset}", end="")
             else:
-                print(f"{StyleColor.background}{"  " * 1}{StyleColor.reset}", end="")
-        print(f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.background}{"  " * 1}{StyleColor.reset}",
+                    end="")
+        print(
+            f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
         print()
 
         for column in range(width):
             if (row, column) in pos42:
-                print(f"{StyleColor.number_42}{"██"}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.number_42}{"██"}{StyleColor.reset}", end="")
             elif grid[row][column] & 8:
-                print(f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
             elif (row, column) in draw_west:
-                print(f"{StyleColor.solve}{"██"}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.solve}{"██"}{StyleColor.reset}", end="")
             else:
-                print(f"{StyleColor.background}{"  "}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.background}{"  "}{StyleColor.reset}", end="")
 
             if (column, row) == exit:
-                print(f"{StyleColor.red}{"██" * 1}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.red}{"██" * 1}{StyleColor.reset}", end="")
             elif (column, row) == entry:
-                print(f"{StyleColor.green}{"██" * 1}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.green}{"██" * 1}{StyleColor.reset}", end="")
             elif (row, column) in pos42:
-                print(f"{StyleColor.number_42}{"██" * 1}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.number_42}{"██" * 1}{StyleColor.reset}",
+                    end="")
             elif (row, column) in draw_line:
-                print(f"{StyleColor.solve}{"██"}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.solve}{"██"}{StyleColor.reset}", end="")
             else:
-                print(f"{StyleColor.background}{"  " * 1}{StyleColor.reset}", end="")
+                print(
+                    f"{StyleColor.background}{"  " * 1}{StyleColor.reset}",
+                    end="")
 
         if grid[row][width - 1] & 2:
-            print(f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
+            print(
+                f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
         else:
-            print(f"{StyleColor.background}{"  "}{StyleColor.reset}", end="")
+            print(
+                f"{StyleColor.background}{"  "}{StyleColor.reset}", end="")
         print()
 
     for column in range(width):
         if grid[height - 1][column] & 4:
-            print(f"{StyleColor.wall}{"██" * 2}{StyleColor.reset}", end="")
+            print(
+                f"{StyleColor.wall}{"██" * 2}{StyleColor.reset}", end="")
         else:
-            print(f"{StyleColor.background}{"  " * 2}{StyleColor.reset}", end="")
-    print(f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
+            print(
+                f"{StyleColor.background}{"  " * 2}{StyleColor.reset}", end="")
+    print(
+        f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
     print()
 
 

@@ -36,7 +36,7 @@ class MazeGenerator:
         seed: Optional[int] = None,
         algorithm: Optional[str] = None,
     ) -> None:
-    """Initialize the maze generator with the given configuration.
+        """Initialize the maze generator with the given configuration.
 
         Args:
             width: Width of the maze.
@@ -182,21 +182,35 @@ class MazeGenerator:
         dead_ends: list[tuple[int, int]] = []
         for row in range(height):
             for col in range(width):
-                if (row, col) not in blocked and grid[row][col] in (7, 11, 13, 14):
+                if (
+                    (row, col) not in blocked
+                    and grid[row][col] in (7, 11, 13, 14)
+                ):
                     dead_ends.append((row, col))
 
         for cell in dead_ends:
             row, col = cell
             valid_walls: list[tuple[str, tuple[int, int]]] = []
-            if grid[row][col] & 1 and row - 1 >= 0 and (row - 1, col) not in blocked:
+            if (
+                grid[row][col] & 1
+                and row - 1 >= 0 and (row - 1, col) not in blocked
+            ):
                 valid_walls.append(("north", (row - 1, col)))
-            if grid[row][col] & 2 and col + 1 < width and (row, col + 1) not in blocked:
+            if (
+                grid[row][col] & 2 and col + 1 < width
+                and (row, col + 1) not in blocked
+            ):
                 valid_walls.append(("east", (row, col + 1)))
-            if grid[row][col] & 4 and row + 1 < height and (row + 1, col) not in blocked:
+            if (
+                grid[row][col] & 4 and row + 1 < height
+                and (row + 1, col) not in blocked
+            ):
                 valid_walls.append(("south", (row + 1, col)))
-            if grid[row][col] & 8 and col - 1 >= 0 and (row, col - 1) not in blocked:
+            if (
+                grid[row][col] & 8 and col - 1 >= 0
+                and (row, col - 1) not in blocked
+            ):
                 valid_walls.append(("west", (row, col - 1)))
-            
             if valid_walls:
                 direction, neighbor = rng.choice(valid_walls)
                 n_row, n_col = neighbor
@@ -216,7 +230,7 @@ class MazeGenerator:
                     on_step()
 
     def maze_solve(self) -> str:
-        """Find the shortest maze solution using breadth-first search. BFS (FIFO).
+        """Find the shortest maze solution using breadth-first search.BFS(FIFO)
 
         Store the solution path in the solution attribute.
 

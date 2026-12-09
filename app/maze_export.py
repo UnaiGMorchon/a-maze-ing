@@ -17,7 +17,7 @@ def MazeSave(maze: MazeGenerator, output_file: str) -> None:
 
     Args:
         maze: MazeGenerator instance containing the maze
-            and its solution. 
+            and its solution.
         output_file: Path to the output file.
 
     Raises:
