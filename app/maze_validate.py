@@ -125,6 +125,10 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
         raise MazeConfigError("ENTRY & EXIT cannot be the same cell")
 
     positions_42 = pattern42(config)
+    if not positions_42:
+        print("42 doesn't fit, generating the maze without the pattern.")
+
+
     entry = config["ENTRY"]
     exit = config["EXIT"]
     if (

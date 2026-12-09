@@ -105,8 +105,6 @@ class MazeGenerator:
 
         config = {"WIDTH": self.width, "HEIGHT": self.height}
         self.pos42 = pattern42(config)
-        if not self.pos42:
-            print("42 doesn't fit, generating the maze without the pattern.")
 
         for cell in self.pos42:
             maze_visited[cell[0]][cell[1]] = True
