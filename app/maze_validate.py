@@ -3,11 +3,8 @@
 """Handle maze configuration parsing and validation."""
 
 from typing import Any
-from mazegen.pattern42 import pattern42
 
 REQUIRED_KEYS = ("WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT")
-MAX_WIDTH = 50
-MAX_HEIGTH = 20
 
 
 class MazeConfigError(Exception):
@@ -78,6 +75,12 @@ def parse_config_lines(lines: list[str]) -> dict[str, str]:
 def validate_config(raw: dict[str, str]) -> dict[str, Any]:
     """Validate configuration values and convert them to the required types.
 
+    Only the file format, the types and the display limits of the
+    application are checked here. Whether the values describe a valid
+    maze (positive size, ENTRY/EXIT inside the maze, different and
+    outside the 42 pattern) is checked by MazeGenerator itself, which
+    raises ValueError.
+
     Args:
         raw: Dictionary containing unvalidated configuration values.
 
@@ -96,8 +99,8 @@ def validate_config(raw: dict[str, str]) -> dict[str, Any]:
 
     config: dict[str, Any] = {}
 
-    config["WIDTH"] = validate_positive_int(raw["WIDTH"], "WIDTH")
-    config["HEIGHT"] = validate_positive_int(raw["HEIGHT"], "HEIGHT")
+    config["WIDTH"] = validate_int(raw["WIDTH"], "WIDTH")
+    config["HEIGHT"] = validate_int(raw["HEIGHT"], "HEIGHT")
 
     if raw["PERFECT"] not in ("True", "False"):
         raise MazeConfigError(
@@ -105,45 +108,8 @@ def validate_config(raw: dict[str, str]) -> dict[str, Any]:
             f"(received {raw['PERFECT']!r})"
         )
     config["PERFECT"] = raw["PERFECT"] == "True"
-
-    width, height = config["WIDTH"], config["HEIGHT"]
-    if width * height < 2:
-        raise MazeConfigError(
-            "the maze is too small to have distinct "
-            "ENTRY and EXIT"
-        )
-
-    if width > MAX_WIDTH:
-        raise MazeConfigError(
-            f"the width of the maze exceeds the maximum of {MAX_WIDTH} "
-            f"(received {width})"
-        )
-
-    if height > MAX_HEIGTH:
-        raise MazeConfigError(
-            f"the height of the maze exceeds the maximum of {MAX_HEIGTH} "
-            f"(received {height})"
-        )
-
-    config["ENTRY"] = validate_coordinate(raw["ENTRY"], "ENTRY", width, height)
-    config["EXIT"] = validate_coordinate(raw["EXIT"], "EXIT", width, height)
-
-    if config["ENTRY"] == config["EXIT"]:
-        raise MazeConfigError("ENTRY & EXIT cannot be the same cell")
-
-    positions_42 = pattern42(config)
-    if not positions_42:
-        print("42 doesn't fit, generating the maze without the pattern.")
-
-    entry = config["ENTRY"]
-    exit = config["EXIT"]
-    if (
-        (entry[1], entry[0]) in positions_42
-        or (exit[1], exit[0]) in positions_42
-    ):
-        raise MazeConfigError(
-            "ENTRY or EXIT cannot be in the positions of the 42"
-        )
+    config["ENTRY"] = validate_coordinate(raw["ENTRY"], "ENTRY")
+    config["EXIT"] = validate_coordinate(raw["EXIT"], "EXIT")
 
     config["OUTPUT_FILE"] = raw["OUTPUT_FILE"]
 
@@ -162,50 +128,40 @@ def validate_config(raw: dict[str, str]) -> dict[str, Any]:
     return config
 
 
-def validate_positive_int(value: str, key: str) -> int:
-    """Convert a string to an integer and ensure it is positive.
+def validate_int(value: str, key: str) -> int:
+    """Convert a string to an integer.
 
     Args:
         value: String to convert to an integer.
         key: Configuration key used in error messages.
 
     Returns:
-        A positive integer.
+        The converted integer.
 
     Raises:
-        MazeConfigError: If the value is not an integer
-            or is not strictly positive.
+        MazeConfigError: If the value is not an integer.
     """
     try:
-        parsed = int(value)
+        return int(value)
     except ValueError:
         raise MazeConfigError(
             f"{key} must be an integer (received {value!r})"
         )
 
-    if parsed <= 0:
-        raise MazeConfigError(f"{key} must be positive (received {parsed})")
-    return parsed
 
-
-def validate_coordinate(
-    value: str, key: str, width: int, height: int
-) -> tuple[int, int]:
-    """Convert a coordinate string into a tuple and validate its bounds.
+def validate_coordinate(value: str, key: str) -> tuple[int, int]:
+    """Convert a coordinate string in x,y format into a tuple.
 
     Args:
         value: String containing coordinates in x,y format.
         key: Configuration key used in error messages.
-        width: Width of the maze.
-        height: Height of the maze.
 
     Returns:
-        Tuple containing the validated x and y coordinates.
+        Tuple containing the x and y coordinates.
 
     Raises:
-        MazeConfigError: If the coordinate format is invalid,
-            the values are not integers or the coordinates
-            are outside the maze bounds.
+        MazeConfigError: If the coordinate format is invalid
+            or the values are not integers.
     """
     parts = value.split(",")
     if len(parts) != 2:
@@ -218,11 +174,5 @@ def validate_coordinate(
     except ValueError:
         raise MazeConfigError(
             f"{key} must contain integers (received {value!r})"
-        )
-
-    if not (0 <= x_coordinate < width) or not (0 <= y_coordinate < height):
-        raise MazeConfigError(
-            f"{key}={x_coordinate},{y_coordinate} is outside the "
-            f"maze ({width}x{height})"
         )
     return (x_coordinate, y_coordinate)

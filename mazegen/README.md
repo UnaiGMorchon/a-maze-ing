@@ -46,7 +46,7 @@ Este ejemplo genera un laberinto perfecto de 25 columnas y 20 filas con una semi
 | `is_perfect` | `bool` | `True` | Generación perfecta o no perfecta. |
 | `seed` | `int` o `None` | `None` | Semilla opcional de generación. |
 
-Las coordenadas comienzan en cero. La entrada y la salida deben ser diferentes, estar dentro del laberinto y no coincidir con el patrón 42. Al utilizar la librería directamente deben proporcionarse parámetros válidos, ya que las validaciones del archivo de configuración pertenecen a la aplicación principal.
+Las coordenadas comienzan en cero. La entrada y la salida deben ser diferentes, estar dentro del laberinto y no coincidir con el patrón 42. El constructor lo comprueba: lanza `ValueError` si las dimensiones no son positivas o si la entrada o la salida están fuera del laberinto, coinciden entre sí o caen en el patrón 42, y `TypeError` si algún parámetro no tiene el tipo esperado.
 
 ### Métodos principales
 

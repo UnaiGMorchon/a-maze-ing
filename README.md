@@ -300,7 +300,7 @@ Las dimensiones, las coordenadas, el tipo de laberinto y la semilla pueden modif
 | `is_perfect` | Generación perfecta o no perfecta. |Quedan pendientes las pruebas finales de funcionamiento, la comprobación de casos extremos, el empaquetado definitivo del generador y la verificación de su instalación independiente.
 | `seed` | Semilla opcional de generación. |
 
-Al utilizar la librería directamente, deben proporcionarse parámetros válidos, ya que las validaciones del archivo de configuración pertenecen a la aplicación principal.
+El constructor comprueba que los parámetros describan un laberinto válido: lanza `ValueError` si las dimensiones no son positivas o si la entrada o la salida están fuera del laberinto, coinciden entre sí o caen en el patrón 42, y `TypeError` si algún parámetro no tiene el tipo esperado. La lectura y el formato del archivo de configuración siguen perteneciendo a la aplicación principal.
 
 ### Métodos principales
 

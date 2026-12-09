@@ -45,7 +45,12 @@ class MazeGenerator:
                 Defaults to True.
             seed: Seed for reproducible generation.
                 Defaults to None.
+
+        Raises:
+            TypeError: If a parameter has the wrong type.
+            ValueError: If the parameters do not describe a valid maze.
         """
+        self.validate_params(width, height, entry, exit, is_perfect, seed)
         self.width = width
         self.height = height
         self.entry = entry
@@ -55,6 +60,93 @@ class MazeGenerator:
         self.grid: list[list[int]] = []
         self.pos42: list[tuple[int, int]] = []
         self.solution: Optional[str] = None
+
+    @staticmethod
+    def validate_params(
+        width: int,
+        height: int,
+        entry: tuple[int, int],
+        exit: tuple[int, int],
+        is_perfect: bool,
+        seed: Optional[int],
+    ) -> None:
+        """Check that the parameters describe a valid maze.
+
+        Args:
+            width: Width of the maze.
+            height: Height of the maze.
+            entry: Entry coordinates in (x, y) format.
+            exit: Exit coordinates in (x, y) format.
+            is_perfect: Whether to generate a perfect maze.
+            seed: Seed for reproducible generation, or None.
+
+        Raises:
+            TypeError: If a parameter has the wrong type.
+            ValueError: If the size is not positive, entry or exit are
+                outside the maze, are the same cell or fall inside
+                the 42 pattern.
+        """
+
+        MAX_WIDTH = 50
+        MAX_HEIGTH = 20
+
+        for name, size in (("width", width), ("height", height)):
+            if not isinstance(size, int) or isinstance(size, bool):
+                raise TypeError(f"{name} must be an integer, got {size!r}")
+            if size <= 0:
+                raise ValueError(f"{name} must be positive, got {size}")
+
+        for name, point in (("entry", entry), ("exit", exit)):
+            if (
+                not isinstance(point, tuple)
+                or len(point) != 2
+                or not all(
+                    isinstance(value, int) and not isinstance(value, bool)
+                    for value in point
+                )
+            ):
+                raise TypeError(
+                    f"{name} must be a tuple of two integers (x, y), "
+                    f"got {point!r}"
+                )
+            x, y = point
+            if not (0 <= x < width and 0 <= y < height):
+                raise ValueError(
+                    f"{name} ({x}, {y}) is outside the "
+                    f"{width}x{height} maze"
+                )
+
+        if entry == exit:
+            raise ValueError(
+                f"entry and exit must be different cells, both are {entry}"
+            )
+
+        positions_42 = pattern42({"WIDTH": width, "HEIGHT": height})
+        for name, (x, y) in (("entry", entry), ("exit", exit)):
+            if (y, x) in positions_42:
+                raise ValueError(
+                    f"{name} ({x}, {y}) is inside the 42 pattern"
+                )
+
+        if width > MAX_WIDTH:
+            raise ValueError(
+                f"the width of the maze exceeds the maximum of {MAX_WIDTH} "
+                f"(received {width})"
+            )
+
+        if height > MAX_HEIGTH:
+            raise ValueError(
+                f"the height of the maze exceeds the maximum of {MAX_HEIGTH} "
+                f"(received {height})"
+            )
+
+        if not isinstance(is_perfect, bool):
+            raise TypeError(f"is_perfect must be a bool, got {is_perfect!r}")
+
+        if seed is not None and (
+            not isinstance(seed, int) or isinstance(seed, bool)
+        ):
+            raise TypeError(f"seed must be an integer or None, got {seed!r}")
 
     def maze_create(self) -> None:
         """Initialize the maze grid with all walls closed."""

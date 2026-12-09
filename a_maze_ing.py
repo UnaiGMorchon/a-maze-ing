@@ -58,6 +58,8 @@ if __name__ == "__main__":
         )
         maze.maze_create()
         pos42 = maze.maze_paths()
+        if not pos42:
+            print("42 doesn't fit, generating the maze without the pattern.")
         solve = maze.maze_solve()
         maze_save(maze, config["OUTPUT_FILE"])
         maze_render(maze, pos42, solve, False)
@@ -65,7 +67,7 @@ if __name__ == "__main__":
         print(f"Error: {error}", file=sys.stderr)
         sys.exit(1)
     except Exception as error:
-        print(f"Error inesperado: {error}", file=sys.stderr)
+        print(f"Unexpected error: {error}", file=sys.stderr)
         sys.exit(1)
 
     show_solution = False
