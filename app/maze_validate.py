@@ -7,6 +7,7 @@ from mazegen.pattern42 import pattern42
 
 REQUIRED_KEYS = ("WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT")
 MAX_WIDTH = 50
+MAX_HEIGTH = 20
 
 
 class MazeConfigError(Exception):
@@ -116,6 +117,12 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
         raise MazeConfigError(
             f"the width of the maze exceeds the maximum of {MAX_WIDTH} "
             f"(received {width})"
+        )
+
+    if height > MAX_HEIGTH:
+        raise MazeConfigError(
+            f"the height of the maze exceeds the maximum of {MAX_HEIGTH} "
+            f"(received {height})"
         )
 
     config["ENTRY"] = _ValidateCoordinate(raw["ENTRY"], "ENTRY", width, height)
