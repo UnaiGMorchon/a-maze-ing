@@ -1,9 +1,10 @@
-*This project has been created as part of the 42 curriculum by davcasti, ugarcia-*
+*This project has been created as part of the 42 curriculum by ugarcia-, davcasti.*
+
 # mazegen
 
 ## Descripción
 
-La librería `mazegen` permite utilizar el generador de laberintos como un paquete independiente e instalable mediante `pip`. La clase `MazeGenerator` separa la generación y resolución de laberintos de la visualización, la validación del archivo de configuración y la exportación de la aplicación A-Maze-ing.
+La librería `mazegen` permite utilizar el generador de laberintos como un paquete independiente e instalable mediante `pip`. La clase `MazeGenerator` genera, resuelve y valida laberintos; la lectura del archivo de configuración, la visualización y la exportación pertenecen a la aplicación A-Maze-ing y no forman parte de la librería.
 
 ## Instalación y utilización
 
@@ -39,14 +40,14 @@ Este ejemplo genera un laberinto perfecto de 25 columnas y 20 filas con una semi
 
 | Parámetro | Tipo | Valor por defecto | Descripción |
 |---|---|---|---|
-| `width` | `int` | Obligatorio | Anchura del laberinto. |
-| `height` | `int` | Obligatorio | Altura del laberinto. |
+| `width` | `int` | Obligatorio | Anchura del laberinto (de 1 a 50). |
+| `height` | `int` | Obligatorio | Altura del laberinto (de 1 a 20). |
 | `entry` | `tuple[int, int]` | Obligatorio | Entrada en formato (x, y). |
 | `exit` | `tuple[int, int]` | Obligatorio | Salida en formato (x, y). |
 | `is_perfect` | `bool` | `True` | Generación perfecta o no perfecta. |
 | `seed` | `int` o `None` | `None` | Semilla opcional de generación. |
 
-Las coordenadas comienzan en cero. La entrada y la salida deben ser diferentes, estar dentro del laberinto y no coincidir con el patrón 42. El constructor lo comprueba: lanza `ValueError` si las dimensiones no son positivas o si la entrada o la salida están fuera del laberinto, coinciden entre sí o caen en el patrón 42, y `TypeError` si algún parámetro no tiene el tipo esperado.
+Las coordenadas comienzan en cero. La entrada y la salida deben ser diferentes, estar dentro del laberinto y no coincidir con el patrón 42. El constructor lo comprueba: lanza `ValueError` si las dimensiones no son positivas o superan 50 × 20, o si la entrada o la salida están fuera del laberinto, coinciden entre sí o caen en el patrón 42, y `TypeError` si algún parámetro no tiene el tipo esperado.
 
 ### Métodos principales
 
@@ -57,6 +58,7 @@ Las coordenadas comienzan en cero. La entrada y la salida deben ser diferentes, 
 | `make_imperfect(pos_42, on_step=None)` | Abre paredes adicionales para generar ciclos. Se invoca desde `maze_paths()` cuando `is_perfect=False`. |
 | `maze_solve()` | Encuentra, almacena y devuelve el camino más corto mediante BFS. Lanza `ValueError` si no encuentra un camino. |
 | `maze_clean()` | Limpia la matriz, el patrón 42 y la solución almacenada. |
+| `validate_params(...)` | Método estático que valida los parámetros. El constructor lo invoca automáticamente. |
 
 El parámetro opcional `on_step` permite proporcionar una función sin argumentos que se ejecuta después de cada apertura de un paso durante la generación.
 
@@ -84,9 +86,9 @@ La solución utiliza los caracteres `N`, `E`, `S` y `W` para representar las dir
 ```python
 maze = MazeGenerator(
     width=30,
-    height=25,
+    height=20,
     entry=(0, 0),
-    exit=(29, 24),
+    exit=(29, 19),
     is_perfect=False,
     seed=123
 )
