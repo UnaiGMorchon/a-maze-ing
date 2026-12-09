@@ -2,11 +2,11 @@
 
 """Provide terminal animation for the maze solution."""
 import time
-from app.maze_render import MazeRender
+from app.maze_render import maze_render
 from mazegen import MazeGenerator
 
 
-def MazeAnimation(maze: MazeGenerator, pos42: list[tuple[int, int]]) -> None:
+def maze_animation(maze: MazeGenerator, pos42: list[tuple[int, int]]) -> None:
     """Progressively animate the maze solution in the terminal.
 
     Args:
@@ -16,5 +16,5 @@ def MazeAnimation(maze: MazeGenerator, pos42: list[tuple[int, int]]) -> None:
     solution = maze.solution or ""
     for i in range(len(solution)):
         print("\033[H\033[J", end="")
-        MazeRender(maze, pos42, solution[:i + 1], True)
+        maze_render(maze, pos42, solution[:i + 1], True)
         time.sleep(0.05)

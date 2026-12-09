@@ -5,7 +5,7 @@ from app.maze_validate import MazeConfigError
 from mazegen import MazeGenerator
 
 
-def MazeSave(maze: MazeGenerator, output_file: str) -> None:
+def maze_save(maze: MazeGenerator, output_file: str) -> None:
     """Save the maze and its solution to a file.
 
     The output contains one hexadecimal digit per cell,

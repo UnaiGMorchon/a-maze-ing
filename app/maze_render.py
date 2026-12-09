@@ -6,7 +6,7 @@ from app.style import StyleColor
 from mazegen import MazeGenerator
 
 
-def MazeRender(
+def maze_render(
     maze: MazeGenerator,
     pos42: list[tuple[int, int]],
     solve: str,
@@ -131,12 +131,12 @@ def MazeRender(
     print()
 
 
-def AnimateStep(maze: MazeGenerator) -> None:
+def animate_step(maze: MazeGenerator) -> None:
     """Render a single frame of the maze generation animation.
 
     Args:
         maze: MazeGenerator instance containing the current maze state.
     """
     print("\033[H\033[J", end="")
-    MazeRender(maze, maze.pos42, "", False)
+    maze_render(maze, maze.pos42, "", False)
     time.sleep(0.05)

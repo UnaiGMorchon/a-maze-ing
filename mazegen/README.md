@@ -1,3 +1,4 @@
+*This project has been created as part of the 42 curriculum by davcasti, ugarcia-*
 # mazegen
 
 ## Descripción
@@ -6,13 +7,7 @@ La librería `mazegen` permite utilizar el generador de laberintos como un paque
 
 ## Instalación y utilización
 
-Se requiere Python 3.10 o superior (compatibilidad mínima pendiente de comprobar; desarrollo realizado con Python 3.13).
-
-Una vez construido el paquete definitivo, desde el directorio que contiene el archivo wheel:
-
-```bash
-python3 -m pip install mazegen-1.0.0-py3-none-any.whl
-```
+Se requiere Python 3.10 o superior.
 
 Se recomienda utilizar un entorno virtual. No se requieren dependencias externas para utilizar el generador.
 
@@ -50,7 +45,6 @@ Este ejemplo genera un laberinto perfecto de 25 columnas y 20 filas con una semi
 | `exit` | `tuple[int, int]` | Obligatorio | Salida en formato (x, y). |
 | `is_perfect` | `bool` | `True` | Generación perfecta o no perfecta. |
 | `seed` | `int` o `None` | `None` | Semilla opcional de generación. |
-| `algorithm` | `str` o `None` | `None` | Parámetro reservado, actualmente sin efecto. |
 
 Las coordenadas comienzan en cero. La entrada y la salida deben ser diferentes, estar dentro del laberinto y no coincidir con el patrón 42. Al utilizar la librería directamente deben proporcionarse parámetros válidos, ya que las validaciones del archivo de configuración pertenecen a la aplicación principal.
 

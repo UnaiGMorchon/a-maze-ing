@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by ugarcia-, davcasti.*
+*This project has been created as part of the 42 curriculum by ugarcia-, davcasti*
 
 # A-Maze-ing
 
@@ -299,8 +299,6 @@ Las dimensiones, las coordenadas, el tipo de laberinto y la semilla pueden modif
 | `exit` | Coordenadas de salida en formato x,y. |
 | `is_perfect` | Generación perfecta o no perfecta. |Quedan pendientes las pruebas finales de funcionamiento, la comprobación de casos extremos, el empaquetado definitivo del generador y la verificación de su instalación independiente.
 | `seed` | Semilla opcional de generación. |
-
-El constructor también dispone del parámetro `algorithm`, reservado actualmente para posibles ampliaciones. La generación implementada utiliza DFS.
 
 Al utilizar la librería directamente, deben proporcionarse parámetros válidos, ya que las validaciones del archivo de configuración pertenecen a la aplicación principal.
 

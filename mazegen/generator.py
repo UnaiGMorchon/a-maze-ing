@@ -21,7 +21,6 @@ class MazeGenerator:
         exit: Exit coordinates in (x, y) format.
         is_perfect: Whether to generate a perfect maze.
         seed: Optional seed for reproducible generation.
-        algorithm: Optional algorithm name, currently unused.
         grid: Matrix containing the maze cells and their walls.
         pos42: Coordinates of the cells forming the 42 pattern.
         solution: Shortest solution path, or None if not solved.
@@ -34,7 +33,6 @@ class MazeGenerator:
         exit: tuple[int, int],
         is_perfect: bool = True,
         seed: Optional[int] = None,
-        algorithm: Optional[str] = None,
     ) -> None:
         """Initialize the maze generator with the given configuration.
 
@@ -47,8 +45,6 @@ class MazeGenerator:
                 Defaults to True.
             seed: Seed for reproducible generation.
                 Defaults to None.
-            algorithm: Optional algorithm name, currently unused.
-                Defaults to None.
         """
         self.width = width
         self.height = height
@@ -56,7 +52,6 @@ class MazeGenerator:
         self.exit = exit
         self.is_perfect = is_perfect
         self.seed = seed
-        self.algorithm = algorithm
         self.grid: list[list[int]] = []
         self.pos42: list[tuple[int, int]] = []
         self.solution: Optional[str] = None

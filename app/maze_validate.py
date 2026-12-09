@@ -14,7 +14,7 @@ class MazeConfigError(Exception):
     """Represent invalid maze configuration or command-line arguments."""
 
 
-def ValidateArgs(argv: list[str]) -> str:
+def validate_args(argv: list[str]) -> str:
     """Validate that exactly one command-line argument is provided.
 
     Args:
@@ -36,7 +36,7 @@ def ValidateArgs(argv: list[str]) -> str:
     return argv[1]
 
 
-def ParseConfigLines(lines: list[str]) -> dict[str, str]:
+def parse_config_lines(lines: list[str]) -> dict[str, str]:
     """Convert configuration lines into a dictionary of key-value pairs.
         Ignore empty lines and comments starting with '#'.
 
@@ -75,7 +75,7 @@ def ParseConfigLines(lines: list[str]) -> dict[str, str]:
     return raw
 
 
-def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
+def validate_config(raw: dict[str, str]) -> dict[str, Any]:
     """Validate configuration values and convert them to the required types.
 
     Args:
@@ -96,8 +96,8 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
 
     config: dict[str, Any] = {}
 
-    config["WIDTH"] = _ValidatePositiveInt(raw["WIDTH"], "WIDTH")
-    config["HEIGHT"] = _ValidatePositiveInt(raw["HEIGHT"], "HEIGHT")
+    config["WIDTH"] = validate_positive_int(raw["WIDTH"], "WIDTH")
+    config["HEIGHT"] = validate_positive_int(raw["HEIGHT"], "HEIGHT")
 
     if raw["PERFECT"] not in ("True", "False"):
         raise MazeConfigError(
@@ -125,8 +125,8 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
             f"(received {height})"
         )
 
-    config["ENTRY"] = _ValidateCoordinate(raw["ENTRY"], "ENTRY", width, height)
-    config["EXIT"] = _ValidateCoordinate(raw["EXIT"], "EXIT", width, height)
+    config["ENTRY"] = validate_coordinate(raw["ENTRY"], "ENTRY", width, height)
+    config["EXIT"] = validate_coordinate(raw["EXIT"], "EXIT", width, height)
 
     if config["ENTRY"] == config["EXIT"]:
         raise MazeConfigError("ENTRY & EXIT cannot be the same cell")
@@ -134,7 +134,6 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
     positions_42 = pattern42(config)
     if not positions_42:
         print("42 doesn't fit, generating the maze without the pattern.")
-
 
     entry = config["ENTRY"]
     exit = config["EXIT"]
@@ -163,7 +162,7 @@ def ValidateConfig(raw: dict[str, str]) -> dict[str, Any]:
     return config
 
 
-def _ValidatePositiveInt(value: str, key: str) -> int:
+def validate_positive_int(value: str, key: str) -> int:
     """Convert a string to an integer and ensure it is positive.
 
     Args:
@@ -189,7 +188,7 @@ def _ValidatePositiveInt(value: str, key: str) -> int:
     return parsed
 
 
-def _ValidateCoordinate(
+def validate_coordinate(
     value: str, key: str, width: int, height: int
 ) -> tuple[int, int]:
     """Convert a coordinate string into a tuple and validate its bounds.

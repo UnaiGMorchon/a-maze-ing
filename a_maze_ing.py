@@ -4,20 +4,20 @@
 import sys
 from typing import Any
 
-from app.maze_animation import MazeAnimation
-from app.maze_export import MazeSave
-from app.maze_render import AnimateStep, MazeRender
+from app.maze_animation import maze_animation
+from app.maze_export import maze_save
+from app.maze_render import animate_step, maze_render
 from app.maze_validate import (
     MazeConfigError,
-    ParseConfigLines,
-    ValidateArgs,
-    ValidateConfig,
+    parse_config_lines,
+    validate_args,
+    validate_config,
 )
 from app.style import StyleColor
 from mazegen import MazeGenerator
 
 
-def ReadConfig(path: str) -> dict[str, Any]:
+def read_config(path: str) -> dict[str, Any]:
     """Read and validate the configuration file.
 
     Args:
@@ -38,14 +38,14 @@ def ReadConfig(path: str) -> dict[str, Any]:
             f"Error reading the configuration file '{path}': {error}"
         ) from error
 
-    raw = ParseConfigLines(lines)
-    return ValidateConfig(raw)
+    raw = parse_config_lines(lines)
+    return validate_config(raw)
 
 
 if __name__ == "__main__":
     try:
-        config_path = ValidateArgs(sys.argv)
-        config = ReadConfig(config_path)
+        config_path = validate_args(sys.argv)
+        config = read_config(config_path)
         seed = config.get("SEED")
 
         maze = MazeGenerator(
@@ -59,8 +59,8 @@ if __name__ == "__main__":
         maze.maze_create()
         pos42 = maze.maze_paths()
         solve = maze.maze_solve()
-        MazeSave(maze, config["OUTPUT_FILE"])
-        MazeRender(maze, pos42, solve, False)
+        maze_save(maze, config["OUTPUT_FILE"])
+        maze_render(maze, pos42, solve, False)
     except (MazeConfigError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)
         sys.exit(1)
@@ -84,11 +84,11 @@ if __name__ == "__main__":
                 maze.maze_create()
                 pos42 = maze.maze_paths()
                 solve = maze.maze_solve()
-                MazeSave(maze, config["OUTPUT_FILE"])
-                MazeRender(maze, pos42, solve, show_solution)
+                maze_save(maze, config["OUTPUT_FILE"])
+                maze_render(maze, pos42, solve, show_solution)
             elif choice == "2":
                 show_solution = not show_solution
-                MazeRender(maze, pos42, solve, show_solution)
+                maze_render(maze, pos42, solve, show_solution)
             elif choice == "3":
                 if color_index == 0:
                     StyleColor.wall = StyleColor.nautilus
@@ -105,16 +105,16 @@ if __name__ == "__main__":
                     StyleColor.background = StyleColor.nostromo_back_half
                     StyleColor.number_42 = StyleColor.nostromo_dark
                     color_index = 0
-                MazeRender(maze, pos42, solve, show_solution)
+                maze_render(maze, pos42, solve, show_solution)
             elif choice == "4":
                 maze.maze_clean()
                 maze.maze_create()
-                pos42 = maze.maze_paths(lambda: AnimateStep(maze))
+                pos42 = maze.maze_paths(lambda: animate_step(maze))
                 solve = maze.maze_solve()
-                MazeSave(maze, config["OUTPUT_FILE"])
-                MazeRender(maze, pos42, solve, show_solution)
+                maze_save(maze, config["OUTPUT_FILE"])
+                maze_render(maze, pos42, solve, show_solution)
             elif choice == "5":
-                MazeAnimation(maze, pos42)
+                maze_animation(maze, pos42)
                 show_solution = True
             elif choice == "6":
                 break
