@@ -114,6 +114,7 @@ if __name__ == "__main__":
                 pos42 = maze.maze_paths(lambda: animate_step(maze))
                 solve = maze.maze_solve()
                 maze_save(maze, config["OUTPUT_FILE"])
+                print("\033[H\033[J", end="")
                 maze_render(maze, pos42, solve, show_solution)
             elif choice == "5":
                 maze_animation(maze, pos42)

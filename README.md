@@ -122,7 +122,7 @@ Desde la raíz del repositorio:
 3. Copiar el wheel a la raíz del repositorio:
 
    ```bash
-   cp dist/mazegen-1.0.0-py3-none-any.whl .
+   cp dist/mazegen-1.0.0-py3-none-any.whl dist/mazegen-1.0.0.tar.gz .
    ```
 
 4. Verificar el contenido del paquete:
@@ -596,10 +596,10 @@ Los archivos generados se almacenan en el directorio `dist/`:
 
 #### Paso 4. Preparar el paquete para la entrega
 
-Copiar el archivo `.whl` a la raíz del repositorio:
+Copiar los archivos a la raíz del repositorio:
 
 ```bash
-cp dist/mazegen-1.0.0-py3-none-any.whl .
+cp dist/mazegen-1.0.0-py3-none-any.whl dist/mazegen-1.0.0.tar.gz .
 ```
 
 #### Paso 5. Verificar el contenido del paquete

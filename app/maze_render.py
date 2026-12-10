@@ -129,6 +129,7 @@ def maze_render(
     print(
         f"{StyleColor.wall}{"██"}{StyleColor.reset}", end="")
     print()
+    print(flush=True)
 
 
 def animate_step(maze: MazeGenerator) -> None:
