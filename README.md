@@ -6,11 +6,138 @@
 
 A-Maze-ing es un proyecto desarrollado en Python cuyo objetivo es generar, resolver y visualizar laberintos de forma automática a partir de un archivo de configuración.
 
-El programa lee un archivo de configuración, genera un laberinto (perfecto o con varios caminos), calcula el camino más corto entre la entrada y la salida, lo guarda en un archivo con una representación hexadecimal de las paredes y lo muestra en la terminal.
+El programa lee un archivo de configuración, genera un laberinto perfecto o no perfecto, calcula el camino más corto entre la entrada y la salida, lo guarda en un archivo con una representación hexadecimal de las paredes y lo muestra en la terminal.
 
 Además, incorpora un menú interactivo que permite regenerar el laberinto, mostrar u ocultar su solución, cambiar los colores y animar tanto la generación como la resolución.
 
 El proyecto también tiene como objetivo desarrollar un generador reutilizable que pueda instalarse como una librería Python independiente (`mazegen`).
+
+## Índice
+
+- [Descripción](#descripción)
+- [Inicio rápido](#inicio-rápido)
+  - [Ejecutar la aplicación](#ejecutar-la-aplicación)
+  - [Utilizar la librería](#utilizar-la-librería)
+  - [Construir el paquete](#construir-el-paquete)
+- [Funcionalidades](#funcionalidades)
+- [Instrucciones](#instrucciones)
+  - [Requisitos](#requisitos)
+  - [Instalación](#instalación)
+  - [Ejecución](#ejecución)
+  - [Depuración](#depuración)
+  - [Comprobación del código](#comprobación-del-código)
+  - [Comprobación estricta](#comprobación-estricta)
+  - [Limpieza](#limpieza)
+  - [Comprobación del laberinto generado](#comprobación-del-laberinto-generado)
+- [Archivo de configuración](#archivo-de-configuración)
+- [Menú interactivo](#menú-interactivo)
+- [Patrón 42](#patrón-42)
+- [Formato del archivo de salida](#formato-del-archivo-de-salida)
+- [Algoritmos utilizados](#algoritmos-utilizados)
+- [Funcionalidades avanzadas](#funcionalidades-avanzadas-bonus)
+- [Librería mazegen](#librería-mazegen)
+  - [Instalación](#instalación-de-la-librería)
+  - [Ejemplo básico](#ejemplo-básico-de-utilización)
+  - [Parámetros](#parámetros-del-constructor)
+  - [Métodos](#métodos-principales)
+  - [Acceso a la estructura y a la solución](#acceso-a-la-estructura-y-a-la-solución)
+  - [Construcción del paquete](#construcción-del-paquete)
+- [Equipo y gestión del proyecto](#equipo-y-gestión-del-proyecto)
+- [Recursos](#recursos)
+- [Licencia](#license)
+
+## Inicio rápido
+
+Selecciona qué quieres hacer:
+
+| Objetivo | Pasos principales | Instrucciones |
+|---|---|---|
+| Ejecutar A-Maze-ing | 1. Instalar → 2. Configurar → 3. Ejecutar| [Ver instrucciones](#instrucciones) |
+| Configurar un laberinto | 1. Editar config.txt | [Ver configuración](#archivo-de-configuración) |
+| Utilizar mazegen como librería | 1. Copiar wheel → 2. Crear entorno → 3. Instalar → 4. Utilizar | [Ver instalación](#instalación-de-la-librería) |
+| Construir el paquete | 1. Instalar herramientas → 2. Construir → 3. Verificar | [Ver empaquetado](#construcción-del-paquete) |
+| Comprobar el código | 1. Flake8 → 2. Mypy | [Ver comprobaciones](#comprobación-del-código) |
+
+### Ejecutar la aplicación
+
+Desde la raíz del repositorio:
+
+1. Instalar las dependencias:
+
+   ```bash
+   make install
+   ```
+
+2. Revisar o modificar el archivo [config.txt](config.txt).
+
+3. Ejecutar la aplicación:
+
+   ```bash
+   make run
+   ```
+
+[Consultar instrucciones completas](#instrucciones)
+
+### Utilizar la librería
+
+1. Copiar el archivo `mazegen-1.0.0-py3-none-any.whl`
+   desde la raíz del repositorio a un directorio independiente.
+
+2. Crear y activar un entorno virtual:
+
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   ```
+
+3. Instalar la librería:
+
+   ```bash
+   python -m pip install ./mazegen-1.0.0-py3-none-any.whl
+   ```
+
+4. Utilizar la clase `MazeGenerator` desde un programa Python.
+
+No es necesario descomprimir manualmente el paquete.
+
+[Consultar instalación detallada](#instalación-de-la-librería) |
+[Ver ejemplo de utilización](#ejemplo-básico-de-utilización)
+
+### Construir el paquete
+
+Desde la raíz del repositorio:
+
+1. Instalar las herramientas necesarias:
+
+   ```bash
+   make install
+   ```
+
+2. Construir el paquete:
+
+   ```bash
+   venv/bin/python -m build
+   ```
+
+3. Copiar el wheel a la raíz del repositorio:
+
+   ```bash
+   cp dist/mazegen-1.0.0-py3-none-any.whl .
+   ```
+
+4. Verificar el contenido del paquete:
+
+   ```bash
+   python3 -m zipfile -l mazegen-1.0.0-py3-none-any.whl
+   ```
+
+Este procedimiento solo es necesario para construir
+o actualizar el paquete distribuible.
+
+[Ver instrucciones completas de empaquetado](#construcción-del-paquete)
+
+
+[↑ Volver al índice](#índice)
 
 ## Funcionalidades
 
@@ -27,6 +154,8 @@ El proyecto también tiene como objetivo desarrollar un generador reutilizable q
 - Exportación del laberinto en formato hexadecimal.
 - Generación reproducible mediante una semilla.
 - Generador reutilizable como paquete Python (`mazegen`).
+
+[↑ Volver al índice](#índice)
 
 ## Instrucciones
 
@@ -100,11 +229,15 @@ make clean
 
 ### Comprobación del laberinto generado
 
-El script `maze_analyzer.py` analiza un archivo de salida: coherencia de las paredes, conectividad, número de bucles y callejones sin salida.
+El script de evaluación `maze_analyzer.py` analiza un archivo de salida: coherencia de las paredes, conectividad, número de bucles y callejones sin salida.
+
+Para realizar esta comprobación es necesario disponer de dicho script.
 
 ```bash
 python3 maze_analyzer.py maze.txt
 ```
+
+[↑ Volver al índice](#índice)
 
 ## Archivo de configuración
 
@@ -174,6 +307,8 @@ El parámetro `SEED` permite reproducir un laberinto utilizando los mismos pará
 
 Si no se proporciona una semilla, la generación es aleatoria.
 
+[↑ Volver al índice](#índice)
+
 ## Menú interactivo
 
 Una vez generado el laberinto, el programa lo muestra (con la solución oculta) junto con un menú que permite realizar diferentes acciones.
@@ -189,6 +324,8 @@ Una vez generado el laberinto, el programa lo muestra (con la solución oculta) 
 
 La visualización utiliza caracteres de terminal y códigos de color ANSI para diferenciar las paredes, la entrada, la salida, el patrón 42 y el camino de resolución.
 
+[↑ Volver al índice](#índice)
+
 ## Patrón 42
 
 El generador incorpora un patrón que representa el número 42 dentro del laberinto.
@@ -198,6 +335,8 @@ Las celdas que forman este patrón mantienen sus cuatro paredes cerradas y no pa
 El patrón ocupa 7 × 5 celdas y se sitúa en la zona central del laberinto.
 
 El patrón solo se dibuja si el laberinto tiene al menos 9 columnas y 7 filas, de forma que quede al menos un pasillo a cada lado. En caso contrario, el programa muestra un mensaje informativo y genera el laberinto sin él.
+
+[↑ Volver al índice](#índice)
 
 ## Formato del archivo de salida
 
@@ -233,6 +372,8 @@ El archivo contiene:
 
 El camino se representa mediante una cadena de caracteres `N`, `E`, `S` y `W`, correspondientes a las direcciones norte, este, sur y oeste. Todas las líneas terminan con un salto de línea.
 
+[↑ Volver al índice](#índice)
+
 ## Algoritmos utilizados
 
 ### Generación: DFS (recursive backtracker)
@@ -264,6 +405,8 @@ El algoritmo explora las celdas por niveles, utilizando una cola para almacenar 
 
 Se ha elegido BFS porque garantiza el camino más corto en un laberinto donde todos los movimientos tienen el mismo coste, lo que es necesario en los laberintos no perfectos, donde existen varios caminos posibles.
 
+[↑ Volver al índice](#índice)
+
 ## Funcionalidades avanzadas (bonus)
 
 - **Laberinto no perfecto sin callejones sin salida**: con `PERFECT=False` el tablero queda totalmente "trenzado". Puede comprobarse con:
@@ -276,6 +419,8 @@ Se ha elegido BFS porque garantiza el camino más corto en un laberinto donde to
 
 Además, se incluyen una animación de la resolución (opción 5) y el cambio de colores (opción 3).
 
+[↑ Volver al índice](#índice)
+
 ## Librería mazegen
 
 El generador de laberintos es la parte reutilizable del proyecto. Está en el paquete `mazegen`, que puede instalarse mediante pip y utilizarse desde otros proyectos sin necesidad de la aplicación completa.
@@ -284,15 +429,73 @@ La clase `MazeGenerator` concentra la generación, la resolución y la validaci�
 
 ### Instalación de la librería
 
-Una vez construido el paquete (ver [Construcción del paquete](#construcción-del-paquete)), puede instalarse mediante:
+La librería se distribuye mediante el archivo
+`mazegen-1.0.0-py3-none-any.whl`, situado en la raíz
+del repositorio.
+
+Para utilizarla se requiere Python 3.10 o superior y pip.
+No es necesario descargar el código fuente completo,
+ejecutar A-Maze-ing ni descomprimir manualmente el paquete.
+
+#### Paso 1. Preparar un entorno independiente
+
+Crear un directorio de trabajo y copiar en él el archivo `.whl`.
+
+Desde ese directorio, crear y activar un entorno virtual:
 
 ```bash
-python3 -m pip install mazegen-1.0.0-py3-none-any.whl
+python3 -m venv venv
+source venv/bin/activate
 ```
 
-Se recomienda realizar la instalación dentro de un entorno virtual.
+#### Paso 2. Instalar la librería
+
+```bash
+python -m pip install ./mazegen-1.0.0-py3-none-any.whl
+```
+
+Pip extrae e instala automáticamente los archivos del paquete.
+La librería no requiere dependencias externas.
+
+#### Paso 3. Comprobar la instalación
+
+```bash
+python -m pip show mazegen
+```
+
+Comprobar que la clase puede importarse correctamente:
+
+```bash
+python -c "from mazegen import MazeGenerator"
+```
+
+Si no aparece ningún error, la librería está preparada
+para utilizarse.
+
+#### Paso 4. Consultar la documentación
+
+La documentación completa está disponible en
+[mazegen/README.md](mazegen/README.md) dentro del repositorio.
+
+También se incluye dentro del paquete instalado y puede
+consultarse desde la terminal mediante:
+
+```bash
+python -c "from importlib.resources import files; print(files('mazegen').joinpath('README.md').read_text(encoding='utf-8'))"
+```
+
+#### Paso 5. Utilizar la librería
+
+Continuar con el siguiente
+[ejemplo básico de utilización](#ejemplo-básico-de-utilización).
+
+Si no se dispone del archivo `.whl`, consultar el apartado
+[Construcción del paquete](#construcción-del-paquete).
 
 ### Ejemplo básico de utilización
+
+Crear un archivo llamado `example.py` en el directorio
+de trabajo independiente con el siguiente contenido:
 
 ```python
 from mazegen import MazeGenerator
@@ -313,6 +516,15 @@ maze.maze_solve()
 print(maze.grid)
 print(maze.solution)
 ```
+
+Ejecutar el ejemplo con el entorno virtual activado:
+
+```bash
+python example.py
+```
+
+El programa mostrará la estructura del laberinto
+y el camino más corto entre la entrada y la salida.
 
 Este ejemplo genera un laberinto perfecto de 25 columnas y 20 filas, utilizando una semilla fija para reproducir su generación.
 
@@ -352,19 +564,69 @@ La clase permite acceder directamente a los siguientes atributos:
 
 ### Construcción del paquete
 
-Desde la raíz del proyecto, ejecutar:
+Este procedimiento permite reconstruir la librería a partir
+del código fuente. No es necesario realizarlo si ya se dispone
+del archivo `.whl`.
+
+Todos los comandos deben ejecutarse desde la raíz del repositorio.
+
+#### Paso 1. Instalar las herramientas necesarias
 
 ```bash
 make install
+```
+
+#### Paso 2. Limpiar construcciones anteriores
+
+```bash
+rm -rf dist/ build/ mazegen.egg-info/
+```
+
+#### Paso 3. Construir el paquete
+
+```bash
 venv/bin/python -m build
 ```
 
 Los archivos generados se almacenan en el directorio `dist/`:
 
-- `mazegen-1.0.0-py3-none-any.whl`
-- `mazegen-1.0.0.tar.gz`
+- `mazegen-1.0.0-py3-none-any.whl`: paquete instalable.
+- `mazegen-1.0.0.tar.gz`: distribución del código fuente.
 
-La documentación completa de la librería y de su empaquetado se encuentra en [mazegen/README.md](mazegen/README.md).
+#### Paso 4. Preparar el paquete para la entrega
+
+Copiar el archivo `.whl` a la raíz del repositorio:
+
+```bash
+cp dist/mazegen-1.0.0-py3-none-any.whl .
+```
+
+#### Paso 5. Verificar el contenido del paquete
+
+```bash
+python3 -m zipfile -l mazegen-1.0.0-py3-none-any.whl
+```
+
+El paquete debe incluir:
+
+- El código fuente de la librería.
+- El archivo `README.md` de mazegen.
+- La licencia.
+- Los metadatos necesarios para la instalación.
+
+#### Paso 6. Comprobar el funcionamiento
+
+Instalar el wheel en un entorno virtual independiente y ejecutar
+el [ejemplo básico de utilización](#ejemplo-básico-de-utilización),
+siguiendo las [instrucciones de instalación](#instalación-de-la-librería).
+
+Si se modifica el código fuente o la documentación de la
+librería, será necesario reconstruir el paquete.
+
+La documentación completa de la librería y de su empaquetado
+se encuentra en [mazegen/README.md](mazegen/README.md).
+
+[↑ Volver al índice](#índice)
 
 ## Equipo y gestión del proyecto
 
@@ -448,6 +710,8 @@ Se podría mejorar:
 | Build | Construcción del paquete distribuible. |
 | `maze_analyzer.py` | Verificación de los laberintos generados. |
 
+[↑ Volver al índice](#índice)
+
 ## Recursos
 
 ### Referencias
@@ -485,6 +749,8 @@ Claude Code se ha utilizado para:
 - Trasladar la validación de los parámetros del laberinto a la clase `MazeGenerator`.
 - Revisar y completar los README según los requisitos del subject.
 
+[↑ Volver al índice](#índice)
+
 ## License
 
 Copyright (C) 2026 Unai Garcia and David Castillo.
@@ -492,3 +758,5 @@ Copyright (C) 2026 Unai Garcia and David Castillo.
 This project is licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
 
 See [LICENSE.md](LICENSE.md) for more information.
+
+[↑ Volver al índice](#índice)
