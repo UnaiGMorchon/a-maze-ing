@@ -195,14 +195,14 @@ Este ejemplo genera un laberinto perfecto de 25 columnas y 20 filas con una semi
 
 | Parámetro | Tipo | Valor por defecto | Descripción |
 |---|---|---|---|
-| `width` | `int` | Obligatorio | Anchura del laberinto (de 1 a 50). |
-| `height` | `int` | Obligatorio | Altura del laberinto (de 1 a 20). |
+| `width` | `int` | Obligatorio | Anchura del laberinto. |
+| `height` | `int` | Obligatorio | Altura del laberinto. |
 | `entry` | `tuple[int, int]` | Obligatorio | Entrada en formato (x, y). |
 | `exit` | `tuple[int, int]` | Obligatorio | Salida en formato (x, y). |
 | `is_perfect` | `bool` | `True` | Generación perfecta o no perfecta. |
 | `seed` | `int` o `None` | `None` | Semilla opcional de generación. |
 
-Las coordenadas comienzan en cero. La entrada y la salida deben ser diferentes, estar dentro del laberinto y no coincidir con el patrón 42. El constructor lo comprueba: lanza `ValueError` si las dimensiones no son positivas o superan 50 × 20, o si la entrada o la salida están fuera del laberinto, coinciden entre sí o caen en el patrón 42, y `TypeError` si algún parámetro no tiene el tipo esperado.
+Las coordenadas comienzan en cero. La entrada y la salida deben ser diferentes, estar dentro del laberinto y no coincidir con el patrón 42. El constructor lo comprueba: lanza `ValueError` si las dimensiones no son positivas, o si la entrada o la salida están fuera del laberinto, coinciden entre sí o caen en el patrón 42, y `TypeError` si algún parámetro no tiene el tipo esperado.
 
 [↑ Volver al índice](#índice)
 

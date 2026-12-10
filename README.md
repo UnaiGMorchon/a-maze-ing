@@ -533,8 +533,8 @@ Este ejemplo genera un laberinto perfecto de 25 columnas y 20 filas, utilizando 
 
 | Parámetro | Tipo | Valor por defecto | Descripción |
 |---|---|---|---|
-| `width` | `int` | Obligatorio | Anchura del laberinto (de 1 a 50). |
-| `height` | `int` | Obligatorio | Altura del laberinto (de 1 a 20). |
+| `width` | `int` | Obligatorio | Anchura del laberinto. |
+| `height` | `int` | Obligatorio | Altura del laberinto. |
 | `entry` | `tuple[int, int]` | Obligatorio | Coordenadas de entrada en formato (x, y). |
 | `exit` | `tuple[int, int]` | Obligatorio | Coordenadas de salida en formato (x, y). |
 | `is_perfect` | `bool` | `True` | Generación perfecta o no perfecta. |
