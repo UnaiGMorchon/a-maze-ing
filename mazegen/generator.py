@@ -87,9 +87,6 @@ class MazeGenerator:
                 the 42 pattern.
         """
 
-        MAX_WIDTH = 50
-        MAX_HEIGTH = 20
-
         for name, size in (("width", width), ("height", height)):
             if not isinstance(size, int) or isinstance(size, bool):
                 raise TypeError(f"{name} must be an integer, got {size!r}")
@@ -127,18 +124,6 @@ class MazeGenerator:
                 raise ValueError(
                     f"{name} ({x}, {y}) is inside the 42 pattern"
                 )
-
-        if width > MAX_WIDTH:
-            raise ValueError(
-                f"the width of the maze exceeds the maximum of {MAX_WIDTH} "
-                f"(received {width})"
-            )
-
-        if height > MAX_HEIGTH:
-            raise ValueError(
-                f"the height of the maze exceeds the maximum of {MAX_HEIGTH} "
-                f"(received {height})"
-            )
 
         if not isinstance(is_perfect, bool):
             raise TypeError(f"is_perfect must be a bool, got {is_perfect!r}")

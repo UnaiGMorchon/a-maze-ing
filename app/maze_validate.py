@@ -5,6 +5,8 @@
 from typing import Any
 
 REQUIRED_KEYS = ("WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT")
+MAX_WIDTH = 50
+MAX_HEIGTH = 20
 
 
 class MazeConfigError(Exception):
@@ -108,6 +110,18 @@ def validate_config(raw: dict[str, str]) -> dict[str, Any]:
             f"(received {raw['PERFECT']!r})"
         )
     config["PERFECT"] = raw["PERFECT"] == "True"
+    width, height = config["WIDTH"], config["HEIGHT"]
+    if width > MAX_WIDTH:
+        raise ValueError(
+            f"the width of the maze exceeds the maximum of {MAX_WIDTH} "
+            f"(received {width})"
+        )
+
+    if height > MAX_HEIGTH:
+        raise ValueError(
+            f"the height of the maze exceeds the maximum of {MAX_HEIGTH} "
+            f"(received {height})"
+        )
     config["ENTRY"] = validate_coordinate(raw["ENTRY"], "ENTRY")
     config["EXIT"] = validate_coordinate(raw["EXIT"], "EXIT")
 

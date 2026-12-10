@@ -275,7 +275,7 @@ Los límites de 50 × 20 celdas permiten que el laberinto se visualice correctam
 WIDTH=25
 HEIGHT=20
 ENTRY=0,0
-EXIT=9,10
+EXIT=24,19
 OUTPUT_FILE=maze.txt
 PERFECT=False
 # SEED=42
@@ -288,13 +288,14 @@ La aplicación (`app/maze_validate.py`) comprueba el archivo de configuración:
 - Que se reciba exactamente un argumento y que el archivo pueda leerse.
 - Que cada línea tenga el formato `KEY=VALUE`, sin clave ni valor vacíos.
 - Que estén presentes todos los parámetros obligatorios.
+- Que las dimensiones no superen 50 × 20.
 - Que `WIDTH`, `HEIGHT` y `SEED` sean números enteros.
 - Que `ENTRY` y `EXIT` tengan el formato `x,y` con números enteros.
 - Que `PERFECT` sea `True` o `False`.
 
 La clase `MazeGenerator` comprueba que los valores describan un laberinto válido:
 
-- Que las dimensiones sean positivas y no superen 50 × 20.
+- Que las dimensiones sean positivas.
 - Que la entrada y la salida estén dentro del laberinto.
 - Que la entrada y la salida sean diferentes.
 - Que la entrada y la salida no coincidan con las celdas del patrón 42.
@@ -539,7 +540,7 @@ Este ejemplo genera un laberinto perfecto de 25 columnas y 20 filas, utilizando 
 | `is_perfect` | `bool` | `True` | Generación perfecta o no perfecta. |
 | `seed` | `int` o `None` | `None` | Semilla opcional de generación. |
 
-El constructor comprueba que los parámetros describan un laberinto válido: lanza `ValueError` si las dimensiones no son positivas o superan 50 × 20, o si la entrada o la salida están fuera del laberinto, coinciden entre sí o caen en el patrón 42, y `TypeError` si algún parámetro no tiene el tipo esperado.
+El constructor comprueba que los parámetros describan un laberinto válido: lanza `ValueError` si las dimensiones no son positivas, o si la entrada o la salida están fuera del laberinto, coinciden entre sí o caen en el patrón 42, y `TypeError` si algún parámetro no tiene el tipo esperado.
 
 ### Métodos principales
 
@@ -636,24 +637,23 @@ El proyecto se ha desarrollado de forma colaborativa, distribuyendo las diferent
 
 #### ugarcia- — Unai Garcia
 
-- Validación del archivo de configuración.
-- Gestión de errores y excepciones.
+- Desarrollo de la generación de laberintos perfectos.
 - Desarrollo y revisión del patrón 42.
 - Revisión de la generación y resolución del laberinto.
 - Desarrollo de funcionalidades interactivas.
 - Animaciones de generación y resolución.
 - Preparación del sistema de empaquetado de `mazegen`.
 - Configuración del Makefile.
-- Pruebas y corrección de errores.
 
 #### davcasti — David Castillo
 
+- Validación del archivo de configuración.
+- Gestión de errores y excepciones.
 - Desarrollo de la generación de laberintos no perfectos.
 - Reestructuración del código mediante clases.
 - Organización de los componentes del generador.
 - Adaptación del generador para su reutilización.
 - Integración de funcionalidades.
-- Pruebas y corrección de errores.
 
 #### Trabajo conjunto
 
@@ -662,6 +662,7 @@ El proyecto se ha desarrollado de forma colaborativa, distribuyendo las diferent
 - Revisión del cumplimiento de los requisitos del subject.
 - Pruebas de funcionamiento.
 - Elaboración de la documentación.
+- Pruebas y corrección de errores.
 
 ### Planificación prevista y evolución
 
@@ -687,7 +688,6 @@ Ha funcionado bien:
 
 Se podría mejorar:
 
-- Incorporar pruebas automatizadas con pytest para los casos extremos de configuración y generación.
 - Decidir antes la separación entre librería y aplicación, para evitar reescribir partes del código durante la reestructuración.
 - Coordinar mejor las ramas de Git para reducir el trabajo de integración.
 - Añadir otros algoritmos de generación o una visualización gráfica con MLX.
@@ -742,12 +742,9 @@ ChatGPT se ha utilizado para:
 
 Claude Code se ha utilizado para:
 
-- Resumir el estado del código existente cuando uno de los integrantes se incorporó al proyecto.
-- Proponer una primera versión de la validación del archivo de configuración y de la gestión de errores (`app/maze_validate.py`, `a_maze_ing.py`).
-- Revisar el proyecto frente a los requisitos del subject, en particular los de reutilización del capítulo VI.
-- Separar la librería (`mazegen`) de la aplicación (`app`) y corregir los errores detectados por Mypy.
-- Trasladar la validación de los parámetros del laberinto a la clase `MazeGenerator`.
-- Revisar y completar los README según los requisitos del subject.
+- Ideas para la validación del archivo de configuración y de la gestión de errores.
+- Revisar el proyecto frente a los requisitos del subject.
+- Revisar y asistir con los README.
 
 [↑ Volver al índice](#índice)
 
